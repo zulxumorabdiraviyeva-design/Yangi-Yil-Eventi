@@ -1,0 +1,766 @@
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+}
+
+&::after {
+    right: 0;
+    border-right-color: var(--border);
+}
+}
+
+
+/* ===== YANGI YIL TILAKLARI ===== */
+
+.wishes-section {
+  margin-top: 100px;
+  padding: 60px 20px;
+  color: white;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading > span {
+  font-size: 30px;
+}
+
+.section-heading h2 {
+  color: white;
+  font-size: 38px;
+  font-weight: 800;
+  margin: 15px 0;
+  text-shadow: 0 0 18px #8fd3ff;
+}
+
+.section-heading p {
+  color: #d7eaff;
+}
+
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.wish-card {
+  padding: 30px 20px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.09);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  text-align: center;
+  transition: 0.35s ease;
+  animation: wishAppear 0.8s both;
+}
+
+.wish-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255,255,255,0.17);
+  box-shadow: 0 10px 35px rgba(100,190,255,0.2);
+}
+
+.wish-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.wish-card h3 {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.wish-card p {
+  color: #dceaff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@keyframes wishAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== BAYRAM TABRIGI ===== */
+
+.greeting-section {
+  margin-top: 60px;
+  padding: 60px 20px;
+  border-radius: 25px;
+  background: linear-gradient(
+    135deg,
+    rgba(15,45,85,0.85),
+    rgba(40,90,150,0.65)
+  );
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+.greeting-content {
+  text-align: center;
+  color: white;
+}
+
+.greeting-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: giftFloat 2s infinite ease-in-out;
+}
+
+@keyframes giftFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+
+.greeting-content h2 {
+  color: white;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.greeting-content > p {
+  color: #dceaff;
+  margin-bottom: 25px;
+}
+
+.greeting-button {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 50px;
+  color: #17345b;
+  background: linear-gradient(135deg, #ffffff, #a9dcff);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 20px rgba(150,210,255,0.3);
+}
+
+.greeting-button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 8px 30px rgba(150,210,255,0.5);
+}
+
+.greeting-message {
+  max-width: 650px;
+  margin: 35px auto 0;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  animation: wishAppear 0.6s ease both;
+}
+
+.greeting-message h3 {
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.greeting-message p {
+  color: #e4f1ff;
+  line-height: 1.9;
+}
+
+.greeting-stars {
+  font-size: 25px;
+  margin: 12px;
+}
+
+/* ===== FOOTER ===== */
+
+.newyear-footer {
+  text-align: center;
+  padding: 45px 15px 20px;
+  color: #dceaff;
+}
+
+.newyear-footer p {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.newyear-footer span {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .wishes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .wishes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wishes-section {
+    padding: 40px 5px;
+    margin-top: 60px;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .greeting-section {
+    padding: 40px 15px;
+  }
+
+  .greeting-content h2 {
+    font-size: 25px;
+  }
+
+  .greeting-message {
+    padding: 20px;
+  }
+}
+
+
+/* ===== QORBOBO VA QORQIZ ===== */
+
+.celebration-scene {
+  position: relative;
+  overflow: hidden;
+  margin-top: 65px;
+  padding: 45px 20px;
+  min-height: 390px;
+  border-radius: 25px;
+  background: linear-gradient(
+    180deg,
+    #081b3a,
+    #174477,
+    #28649a
+  );
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.scene-title {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+.scene-title h2 {
+  color: white;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.scene-title p {
+  color: #d8edff;
+  margin-top: 10px;
+}
+
+.characters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 3;
+  max-width: 650px;
+  margin: 45px auto 0;
+}
+
+.character {
+  text-align: center;
+  color: white;
+  opacity: 0;
+}
+
+.character-emoji {
+  font-size: 85px;
+  filter: drop-shadow(0 0 15px rgba(255,255,255,0.5));
+}
+
+.character h3 {
+  color: white;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.character p {
+  color: #c8e6ff;
+  font-size: 14px;
+}
+
+.celebration-active .santa {
+  animation: santaEnter 1.5s ease-out forwards;
+}
+
+.celebration-active .snow-maiden {
+  animation: maidenEnter 1.5s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes santaEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-350px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes maidenEnter {
+  from {
+    opacity: 0;
+    transform: translateX(350px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* SALYUT */
+
+.firework {
+  position: absolute;
+  z-index: 2;
+  font-size: 35px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.celebration-active .firework-one {
+  left: 35%;
+  top: 35%;
+  animation: fireworks 2s 1.5s infinite;
+}
+
+.celebration-active .firework-two {
+  right: 30%;
+  top: 25%;
+  animation: fireworks 2.2s 2s infinite;
+}
+
+.celebration-active .firework-three {
+  left: 50%;
+  top: 15%;
+  animation: fireworks 1.8s 2.5s infinite;
+}
+
+@keyframes fireworks {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.5) rotate(25deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(60deg);
+  }
+}
+
+/* QOR VA SOVG'ALAR */
+
+.falling-decorations {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-decorations span {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  opacity: 0;
+}
+
+.celebration-active .falling-decorations span {
+  animation: fallingGifts 5s linear infinite;
+}
+
+@keyframes fallingGifts {
+  0% {
+    top: -40px;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== TILAK FORMASI ===== */
+
+.wish-form-container {
+  max-width: 750px;
+  margin: 55px auto 0;
+  padding: 35px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  color: white;
+}
+
+.wish-form-container h2 {
+  color: white;
+  text-align: center;
+  font-weight: 800;
+}
+
+.form-description {
+  text-align: center;
+  color: #d8eaff;
+  margin: 12px 0 30px;
+}
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.wish-form label {
+  color: white;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.wish-form input,
+.wish-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(5,25,55,0.55);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.wish-form input:focus,
+.wish-form textarea:focus {
+  border-color: #8fd3ff;
+  box-shadow: 0 0 15px rgba(143,211,255,0.2);
+}
+
+.wish-form input::placeholder,
+.wish-form textarea::placeholder {
+  color: #a9c5e4;
+}
+
+.wish-form textarea {
+  resize: vertical;
+}
+
+.wish-submit {
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #b9e4ff, #ffffff);
+  color: #15385f;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.wish-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(143,211,255,0.3);
+}
+
+/* SAQLANGAN TILAKLAR */
+
+.my-wishes {
+  margin-top: 40px;
+}
+
+.my-wishes h3 {
+  color: white;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+.empty-wishes {
+  color: #c9e3ff;
+  text-align: center;
+  font-size: 14px;
+}
+
+.my-wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.my-wish-card {
+  padding: 22px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: left;
+  animation: wishAppear 0.5s ease both;
+  overflow-wrap: anywhere;
+}
+
+.my-wish-icon {
+  font-size: 25px;
+}
+
+.my-wish-card h4 {
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.my-wish-card p {
+  color: #dceaff;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .celebration-scene {
+    padding: 35px 10px;
+    min-height: 350px;
+  }
+
+  .scene-title h2 {
+    font-size: 23px;
+  }
+
+  .character-emoji {
+    font-size: 60px;
+  }
+
+  .characters {
+    margin-top: 55px;
+  }
+
+  .wish-form-container {
+    padding: 22px 15px;
+  }
+
+  .my-wishes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wish-form-container h2 {
+    font-size: 23px;
+  }
+}
