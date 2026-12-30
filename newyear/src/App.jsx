@@ -37,6 +37,10 @@ export default function App() {
   const [showGreeting, setShowGreeting] = useState(false);
   const celebrationRef = useRef(null);
 
+  // MUSIQA
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const audioRef = useRef(null);
+
   const [myWishes, setMyWishes] = useState(() => {
     try {
       return JSON.parse(
@@ -58,6 +62,41 @@ export default function App() {
       JSON.stringify(myWishes)
     );
   }, [myWishes]);
+
+  // MUSIQANI YOQISH VA O'CHIRISH
+  async function toggleMusic() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (musicPlaying) {
+      audio.pause();
+      setMusicPlaying(false);
+    } else {
+      try {
+        await audio.play();
+        setMusicPlaying(true);
+      } catch (error) {
+        console.log("Musiqani ishga tushirib bo'lmadi:", error);
+      }
+    }
+  }
+
+  // Musiqa holatini kuzatish
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handlePause = () => setMusicPlaying(false);
+    const handlePlay = () => setMusicPlaying(true);
+
+    audio.addEventListener("pause", handlePause);
+    audio.addEventListener("play", handlePlay);
+
+    return () => {
+      audio.removeEventListener("pause", handlePause);
+      audio.removeEventListener("play", handlePlay);
+    };
+  }, []);
 
   // Qorbobo va Qorqiz animatsiyasi
   useEffect(() => {
@@ -203,7 +242,7 @@ export default function App() {
     };
   }, [showGreeting]);
 
-  // Yangi tilak qo‘shish
+  // Yangi tilak qo'shish
   function addWish(e) {
     e.preventDefault();
 
@@ -222,7 +261,7 @@ export default function App() {
     setWishText("");
   }
 
-  // Tilakni o‘chirish
+  // Tilakni o'chirish
   function deleteWish(id) {
     setMyWishes((previous) =>
       previous.filter((wish) => wish.id !== id)
@@ -236,6 +275,30 @@ export default function App() {
   return (
     <>
       <Snow />
+
+      {/* FON MUSIQASI */}
+      <audio
+        ref={audioRef}
+        src="/music/newyear.mp3"
+        loop
+        preload="auto"
+      />
+
+      {/* MUSIQANI BOSHQARISH TUGMASI */}
+      <button
+        className="music-button"
+        onClick={toggleMusic}
+        type="button"
+        aria-label={
+          musicPlaying
+            ? "Musiqani o'chirish"
+            : "Musiqani yoqish"
+        }
+      >
+        {musicPlaying
+          ? "🔊 Musiqani o'chirish"
+          : "🎵 Musiqani yoqish"}
+      </button>
 
       <main className="container py-5 content">
 
@@ -373,7 +436,7 @@ export default function App() {
 
           </div>
 
-          {/* TILAK QO‘SHISH FORMASI */}
+          {/* TILAK QO'SHISH FORMASI */}
           <div className="wish-form-container">
 
             <h2>💌 O'z tilagingizni yozing</h2>
